@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#211b17">
-<title>The Playbook — Emotion</title>
+<title>The Playbook — Emotion & Human Emotions Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -275,7 +275,7 @@ button{cursor:pointer;touch-action:manipulation}
 }
 
 /* ============================================================
-   BOTTOM NAVIGATION — mobile
+   BOTTOM NAVIGATION — mobile (now 5 items)
    ============================================================ */
 .bottom-nav{
   position:fixed;left:0;right:0;bottom:0;
@@ -285,7 +285,7 @@ button{cursor:pointer;touch-action:manipulation}
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
   border-top:1px solid var(--line);
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(5,1fr);
   z-index:30;
   box-shadow:0 -6px 24px rgba(47,32,20,.06);
 }
@@ -490,7 +490,7 @@ body.dark .detail-toolbar{background:var(--cream);border-bottom-color:var(--line
   }
 
   .bottom-nav{
-    max-width:520px;
+    max-width:580px;
     margin:0 auto;
     left:50%;transform:translateX(-50%);
     border-radius:18px 18px 0 0;
@@ -644,7 +644,7 @@ body.dark .detail-toolbar{background:var(--cream);border-bottom-color:var(--line
     <span class="brand-name">The Playbook</span>
   </a>
   <div class="top-meta">
-    <span class="top-meta-long">Emotion · 4 stages</span>
+    <span class="top-meta-long">Emotion · 4 stages + guide</span>
     <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
   </div>
 </header>
@@ -670,6 +670,7 @@ body.dark .detail-toolbar{background:var(--cream);border-bottom-color:var(--line
       <button class="nav-link" data-stage="1">Stage 1 <b>Gate</b></button>
       <button class="nav-link" data-stage="2">Stage 2 <b>Release</b></button>
       <button class="nav-link" data-stage="3">Stage 3 <b>Library</b></button>
+      <button class="nav-link" data-stage="4" id="guideNavLink">Human Emotions <b>Guide</b></button>
     </div>
     <div class="nav-group">
       <p class="side-label">Your library</p>
@@ -692,7 +693,7 @@ body.dark .detail-toolbar{background:var(--cream);border-bottom-color:var(--line
     <div class="content">
       <div class="toolbar">
         <div class="section-heading">
-          <small>Explore the stages</small>
+          <small id="resultsEyebrow">Explore the stages</small>
           <span id="resultsTitle">Stage 0 · Finding the doors</span>
         </div>
         <div class="tools">
@@ -721,14 +722,14 @@ body.dark .detail-toolbar{background:var(--cream);border-bottom-color:var(--line
     </div>
 
     <footer class="footer">
-      <span>The Playbook · Emotion edition</span>
-      <span>4 stages / 8 emotions / One through-line</span>
+      <span>The Playbook · Emotion edition + Human Emotions Guide</span>
+      <span>4 stages / 8 emotions / 11 categories / One through-line</span>
       <span>Single-file experience</span>
     </footer>
   </main>
 </div>
 
-<!-- BOTTOM NAV (mobile) -->
+<!-- BOTTOM NAV (mobile) — now 5 items -->
 <nav class="bottom-nav" id="bottomNav" role="tablist" aria-label="Stage navigation">
   <button data-stage="0" class="active" role="tab" aria-selected="true">
     <span class="bn-dot"></span>
@@ -749,6 +750,11 @@ body.dark .detail-toolbar{background:var(--cream);border-bottom-color:var(--line
     <span class="bn-dot"></span>
     <span class="bn-icon">04</span>
     <span>Library</span>
+  </button>
+  <button data-stage="4" role="tab" aria-selected="false">
+    <span class="bn-dot"></span>
+    <span class="bn-icon">05</span>
+    <span>Guide</span>
   </button>
 </nav>
 
@@ -783,7 +789,7 @@ body.dark .detail-toolbar{background:var(--cream);border-bottom-color:var(--line
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script>
 /* ============================================================
-   DATA
+   DATA — original playbook stages (0–3)
    ============================================================ */
 const DATA = {
   stages: [
@@ -855,24 +861,187 @@ const DATA = {
 };
 
 /* ============================================================
+   PDF GUIDE DATA — extracted from common_human_emotions_guide.pdf
+   ============================================================ */
+const PDF_GUIDE = {
+  id: 4,
+  title: "Human Emotions — A practical guide",
+  short: "Guide",
+  subtitle: "Common emotions and emotional states, described in everyday language.",
+  categories: [
+    {
+      name: "Happiness and positive emotions",
+      entries: [
+        { title: "Happiness", feel: "A general feeling of pleasure, well-being, or satisfaction with life.", when: "It can arise from a pleasant moment, a meaningful relationship, or a sense that things are going well." },
+        { title: "Joy", feel: "A strong, uplifting form of happiness.", when: "It often appears in response to something deeply meaningful, wonderful, or delightful." },
+        { title: "Excitement", feel: "A lively feeling of enthusiasm about something happening or approaching.", when: "It can make you feel energetic, eager, and mentally alert." },
+        { title: "Contentment", feel: "A quiet sense of being satisfied with how things are.", when: "It does not require everything to be perfect; it is the feeling that what you have is enough for now." },
+        { title: "Satisfaction", feel: "Pleasure that comes when a need is met or a result feels good.", when: "It often follows completing a task, solving a problem, or reaching a goal." },
+        { title: "Amusement", feel: "Enjoyment caused by something funny, playful, or entertaining.", when: "It is often accompanied by smiling or laughter." },
+        { title: "Pride", feel: "A positive feeling about an achievement, quality, or effort.", when: "It can also arise when someone you care about accomplishes something meaningful." },
+        { title: "Gratitude", feel: "Appreciation for something good you have received or experienced.", when: "It often draws attention to the people, opportunities, or circumstances that matter to you." },
+        { title: "Hope", feel: "A feeling that something good is possible, even when the outcome is uncertain.", when: "Hope can help you keep going during difficult circumstances." },
+        { title: "Confidence", feel: "Trust in your own abilities, judgement, or capacity to handle a situation.", when: "It does not mean being certain you will succeed; it means believing you can make an attempt." },
+        { title: "Relief", feel: "A sense of release when a worry, danger, or difficult situation eases.", when: "It can arrive suddenly after a stressful period." },
+        { title: "Fulfilment", feel: "A deeper feeling that an activity, relationship, or part of life is meaningful.", when: "It often comes from living in line with what matters to you." }
+      ]
+    },
+    {
+      name: "Sadness and loss",
+      entries: [
+        { title: "Sadness", feel: "An unpleasant feeling that can follow loss, disappointment, loneliness, or difficulty.", when: "It varies from mild unhappiness to a much heavier emotional state." },
+        { title: "Sorrow", feel: "A deep form of sadness, often connected with something important that has been lost or changed.", when: "It may last longer and feel more reflective than ordinary sadness." },
+        { title: "Grief", feel: "A response to a significant loss, such as the death of someone or the end of an important part of life.", when: "It can come in waves and may include many different emotions." },
+        { title: "Loneliness", feel: "The feeling that you lack the connection or companionship you want.", when: "It can occur even when other people are physically nearby." },
+        { title: "Disappointment", feel: "Sadness or frustration when reality does not match what you hoped or expected.", when: "It can concern a result, a person, or an opportunity." },
+        { title: "Heartbreak", feel: "Intense emotional pain associated with losing or changing an important bond or relationship.", when: "It can involve sadness, longing, confusion, and disbelief." },
+        { title: "Melancholy", feel: "A quiet, lingering sadness that may not have one obvious cause.", when: "It can feel thoughtful or reflective rather than overwhelming." },
+        { title: "Hopelessness", feel: "The feeling that improvement or a positive outcome is unlikely.", when: "It can make it difficult to imagine useful next steps, even when possibilities remain." },
+        { title: "Regret", feel: "Sadness or dissatisfaction about a past choice or missed opportunity.", when: "It often involves imagining how things might have turned out differently." },
+        { title: "Guilt", feel: "An uncomfortable feeling that you have done something wrong or harmed someone.", when: "It is usually focused on an action rather than your entire identity." },
+        { title: "Despair", feel: "An intense feeling of having little or no hope.", when: "It can arise when a situation feels unbearable or impossible to change." },
+        { title: "Emptiness", feel: "A sense that something meaningful, satisfying, or connecting is missing.", when: "It may feel like emotional blankness rather than clear sadness." }
+      ]
+    },
+    {
+      name: "Anger and frustration",
+      entries: [
+        { title: "Anger", feel: "A strong feeling of displeasure in response to a perceived wrong, threat, or obstacle.", when: "It can signal that a boundary or important value feels challenged." },
+        { title: "Rage", feel: "An extremely intense form of anger.", when: "It can make it harder to pause and think calmly before responding." },
+        { title: "Irritation", feel: "A relatively mild form of anger caused by something bothersome.", when: "It may fade quickly once the annoyance stops." },
+        { title: "Frustration", feel: "Annoyance that arises when something blocks your progress or prevents you from reaching a goal.", when: "It often combines the desire to act with the feeling of being stuck." },
+        { title: "Annoyance", feel: "Displeasure caused by an irritating person, event, or repeated inconvenience.", when: "It is usually less intense than anger." },
+        { title: "Resentment", feel: "Lingering bitterness about something you believe was unfair or hurtful.", when: "It can build when the issue feels unresolved." },
+        { title: "Jealousy", feel: "Uneasiness or fear that an important relationship or source of attention may be threatened by someone else.", when: "It often involves insecurity and a desire to protect a valued connection." },
+        { title: "Envy", feel: "An uncomfortable feeling that arises when another person has something you wish you had.", when: "It can concern possessions, opportunities, abilities, or recognition." },
+        { title: "Hatred", feel: "An intense and persistent feeling of hostility or aversion toward someone or something.", when: "It is stronger and more enduring than ordinary dislike." },
+        { title: "Contempt", feel: "A feeling that someone or something is unworthy of respect.", when: "It can involve looking down on another person or dismissing their views." },
+        { title: "Indignation", feel: "Anger arising from something perceived as unfair, insulting, or morally wrong.", when: "It is often connected with a strong sense of justice." },
+        { title: "Impatience", feel: "Frustration with waiting, delays, or a slow process.", when: "It often appears when you strongly want something to happen sooner." }
+      ]
+    },
+    {
+      name: "Fear and anxiety",
+      entries: [
+        { title: "Fear", feel: "An emotional response to a perceived danger or threat.", when: "It prepares you to pay attention and respond to possible harm." },
+        { title: "Anxiety", feel: "Uneasiness about an uncertain or potentially difficult future situation.", when: "Unlike immediate fear, it can continue even when no direct danger is present." },
+        { title: "Nervousness", feel: "A feeling of tension or unease before an important, unfamiliar, or challenging event.", when: "It may come with heightened alertness or physical restlessness." },
+        { title: "Worry", feel: "Repeated concern about a possible problem or unwanted outcome.", when: "It often focuses on what might happen rather than what is happening now." },
+        { title: "Panic", feel: "A sudden surge of intense fear or alarm.", when: "It can make it difficult to think clearly until the feeling settles." },
+        { title: "Dread", feel: "A strong sense of fear about something you expect to happen.", when: "It may begin well before the event itself." },
+        { title: "Insecurity", feel: "Uncertainty about your worth, abilities, relationships, or place in a situation.", when: "It can make reassurance and comparison feel especially important." },
+        { title: "Apprehension", feel: "Uneasiness about something that may happen.", when: "It is often a quieter, anticipatory form of fear." },
+        { title: "Suspicion", feel: "A belief or feeling that something may be wrong, hidden, or dishonest.", when: "It can prompt caution, although it is not always based on accurate evidence." },
+        { title: "Uneasiness", feel: "A vague sense of discomfort or concern without a clearly identified cause.", when: "It can feel like something is not quite right." },
+        { title: "Overwhelm", feel: "The feeling that demands, information, or emotions exceed what you can comfortably manage at that moment.", when: "It can make prioritising or deciding what to do feel difficult." }
+      ]
+    },
+    {
+      name: "Surprise and curiosity",
+      entries: [
+        { title: "Surprise", feel: "A reaction to something unexpected.", when: "It can be pleasant, unpleasant, or emotionally neutral depending on what happened." },
+        { title: "Shock", feel: "A powerful reaction to sudden or deeply unexpected news or events.", when: "It may temporarily leave you feeling stunned or unable to process what happened." },
+        { title: "Amazement", feel: "Strong surprise mixed with admiration or wonder.", when: "It often occurs when something seems extraordinary or impressive." },
+        { title: "Astonishment", feel: "An intense state of surprise when something is difficult to believe.", when: "It can briefly interrupt your usual expectations." },
+        { title: "Wonder", feel: "A feeling of curiosity and admiration toward something remarkable or mysterious.", when: "It often encourages reflection and exploration." },
+        { title: "Bewilderment", feel: "A state of being deeply puzzled or disoriented.", when: "It happens when events or information are difficult to make sense of." },
+        { title: "Confusion", feel: "Uncertainty caused by not understanding something or how different pieces fit together.", when: "It often creates a desire for clarification." },
+        { title: "Disbelief", feel: "Difficulty accepting something as true.", when: "It may occur when information conflicts with what you expected or previously believed." },
+        { title: "Curiosity", feel: "A desire to know, discover, or understand something.", when: "It motivates questions, exploration, and learning." },
+        { title: "Fascination", feel: "Strong interest that holds your attention.", when: "Something fascinating can make you want to keep observing or learning about it." },
+        { title: "Intrigue", feel: "Curiosity sparked by something mysterious, unusual, or incomplete.", when: "It often makes you want to uncover more information." }
+      ]
+    },
+    {
+      name: "Disgust and aversion",
+      entries: [
+        { title: "Disgust", feel: "A strong feeling of aversion toward something considered unpleasant, offensive, or contaminating.", when: "It can be triggered by physical sensations or by behaviour and ideas." },
+        { title: "Revulsion", feel: "An intense form of disgust that creates a powerful urge to turn away.", when: "It is generally stronger than ordinary dislike." },
+        { title: "Aversion", feel: "A strong tendency to dislike or avoid a particular thing or experience.", when: "It may develop through unpleasant memories or personal preferences." },
+        { title: "Loathing", feel: "Extreme dislike or hatred toward someone or something.", when: "It is usually more intense and persistent than distaste." },
+        { title: "Distaste", feel: "A feeling of dislike or lack of enjoyment.", when: "It is often relatively mild and may simply reflect personal preference." },
+        { title: "Repulsion", feel: "A strong feeling that pushes you away from something.", when: "It can be physical, emotional, or moral in nature." },
+        { title: "Disapproval", feel: "A negative judgement about an action, choice, or idea.", when: "It often arises when something conflicts with your standards or values." }
+      ]
+    },
+    {
+      name: "Love and connection",
+      entries: [
+        { title: "Love", feel: "Deep care, affection, and concern for someone or something.", when: "It can take many forms, including family love, friendship, and romantic love." },
+        { title: "Affection", feel: "Warm fondness toward another person.", when: "It may be expressed through kindness, attention, support, or gentle gestures." },
+        { title: "Adoration", feel: "Intense affection combined with admiration.", when: "It involves seeing someone or something as especially dear or wonderful." },
+        { title: "Compassion", feel: "Concern for another person's suffering along with a wish to help.", when: "It combines understanding with care and often motivates supportive action." },
+        { title: "Empathy", feel: "The ability to understand or share another person's emotional experience.", when: "It can help you see a situation from their perspective." },
+        { title: "Sympathy", feel: "Concern or sorrow for someone who is experiencing difficulty.", when: "You can feel sympathy without experiencing exactly what they feel." },
+        { title: "Trust", feel: "A sense of confidence that another person is honest, dependable, or well-intentioned.", when: "It usually develops through consistent behaviour over time." },
+        { title: "Devotion", feel: "Deep dedication and loyalty toward a person, cause, or purpose.", when: "It often involves sustained care and commitment." },
+        { title: "Tenderness", feel: "Gentle affection and sensitivity toward someone.", when: "It often includes a wish to treat them with care." },
+        { title: "Belonging", feel: "The feeling of being accepted and connected to a person or group.", when: "It can provide a sense of inclusion and emotional security." },
+        { title: "Attachment", feel: "A lasting emotional bond with a person, place, or object.", when: "It can create comfort and closeness, while separation may feel difficult." },
+        { title: "Admiration", feel: "Respectful appreciation of another person's qualities, actions, or achievements.", when: "It often arises when you recognise something you value or aspire to develop." }
+      ]
+    },
+    {
+      name: "Self-conscious emotions",
+      entries: [
+        { title: "Shame", feel: "A painful feeling that you have fallen short of important personal or social standards.", when: "It can make you want to hide or withdraw." },
+        { title: "Embarrassment", feel: "Discomfort caused by an awkward moment or unwanted attention.", when: "It often passes as the situation becomes less important." },
+        { title: "Humiliation", feel: "A painful sense of being degraded, exposed, or treated as inferior.", when: "It is often intensified when the experience happens in front of others." },
+        { title: "Remorse", feel: "Deep regret and sorrow about having done something you believe was wrong.", when: "It often includes a wish to take responsibility or make amends." },
+        { title: "Humility", feel: "A balanced awareness of your strengths and limitations.", when: "It allows you to value yourself without assuming you are superior to others." },
+        { title: "Self-doubt", feel: "Uncertainty about your own judgement, ability, or decisions.", when: "It can arise when facing a challenge or comparing yourself with others." },
+        { title: "Arrogance", feel: "An exaggerated belief in your own importance or superiority.", when: "It can lead someone to dismiss other people's abilities or perspectives." },
+        { title: "Self-respect", feel: "A sense of personal dignity and worth.", when: "It can guide you to treat yourself and others according to your values." },
+        { title: "Inadequacy", feel: "The feeling that you do not have enough ability, skill, or worth for a particular situation.", when: "It is a perception, not proof that you are incapable." }
+      ]
+    },
+    {
+      name: "Other common emotional states",
+      entries: [
+        { title: "Boredom", feel: "A feeling of low interest when an activity seems unstimulating or meaningless.", when: "It often creates a desire for something more engaging." },
+        { title: "Apathy", feel: "A lack of interest, enthusiasm, or emotional involvement.", when: "It differs from simply being bored because it can affect many areas of life." },
+        { title: "Calmness", feel: "A settled state with little agitation or tension.", when: "It can make it easier to think clearly and respond thoughtfully." },
+        { title: "Serenity", feel: "A deep and steady sense of peace.", when: "It often involves feeling undisturbed by immediate pressures." },
+        { title: "Nostalgia", feel: "A sentimental longing for people, places, or experiences from the past.", when: "It can feel comforting while also carrying a touch of sadness." },
+        { title: "Longing", feel: "A strong desire for someone or something that is absent or distant.", when: "It can remain even when you know the thing may not return." },
+        { title: "Yearning", feel: "An especially intense or persistent form of longing.", when: "It often involves a deep wish for a person, experience, or possibility." },
+        { title: "Anticipation", feel: "The feeling of looking ahead to something expected.", when: "It may involve excitement, curiosity, nervousness, or a mixture of them." },
+        { title: "Motivation", feel: "The inner drive or willingness to take action toward something.", when: "It can come from personal interest, values, rewards, or a sense of responsibility." },
+        { title: "Determination", feel: "A firm decision to continue pursuing a goal despite obstacles.", when: "It helps sustain effort when progress is difficult." },
+        { title: "Ambition", feel: "A strong desire to achieve something significant or reach a particular level of success.", when: "It can provide direction and energy for long-term goals." },
+        { title: "Indifference", feel: "A lack of strong interest, preference, or concern about something.", when: "It does not necessarily mean dislike; it may simply feel unimportant." },
+        { title: "Restlessness", feel: "A feeling of being unable to settle or remain comfortable in one place or activity.", when: "It can arise from impatience, excess energy, or unease." },
+        { title: "Exhaustion", feel: "A state of extreme tiredness that can affect both body and mind.", when: "Emotional exhaustion may make ordinary demands feel unusually difficult." },
+        { title: "Empowerment", feel: "A feeling of having the ability or authority to influence your own life.", when: "It often grows through gaining skills, support, or control over decisions." },
+        { title: "Bittersweetness", feel: "A mixture of happiness and sadness in the same experience.", when: "It often appears when something is meaningful but also changing or ending." },
+        { title: "Resignation", feel: "Acceptance that a situation may not change, sometimes accompanied by disappointment.", when: "It can be a practical letting-go or a discouraged giving-up, depending on the circumstances." },
+        { title: "Vulnerability", feel: "The feeling of being emotionally open or exposed to possible hurt.", when: "It can feel uncomfortable, but it can also make honest connection possible." },
+        { title: "Liberation", feel: "A feeling of freedom after leaving a restriction, burden, or limiting situation.", when: "It can bring relief, excitement, and a renewed sense of possibility." }
+      ]
+    }
+  ]
+};
+
+/* ============================================================
    STATE
    ============================================================ */
-let currentStage = 0;
+let currentStage = 0;           // 0–3 for playbook, 4 for guide
 let searchQuery = "";
 let savedOnly = false;
 let savedItems = JSON.parse(localStorage.getItem('doorman_saved') || '[]');
 let currentPage = 1;
 const PER_PAGE = 6;
 
-/* Detail panel context — the full filtered list the panel is navigating */
-let detailList = [];        // array of {stageId, number}
-let detailIndex = 0;        // index within detailList
+/* Detail panel context */
+let detailList = [];
+let detailIndex = 0;
 
 /* ============================================================
    DOM
    ============================================================ */
 const grid = document.getElementById('techGrid');
 const resultsTitle = document.getElementById('resultsTitle');
+const resultsEyebrow = document.getElementById('resultsEyebrow');
 const searchInput = document.getElementById('searchInput');
 const clearSearch = document.getElementById('clearSearch');
 const savedOnlyBtn = document.getElementById('savedOnly');
@@ -895,9 +1064,10 @@ const themeToggle = document.getElementById('themeToggle');
 const bottomNav = document.getElementById('bottomNav');
 const banner = document.getElementById('appBanner');
 const bannerClose = document.getElementById('bannerClose');
+const guideNavLink = document.getElementById('guideNavLink');
 
 /* ============================================================
-   BANNER (dismiss forever)
+   BANNER
    ============================================================ */
 if (localStorage.getItem('doorman_banner_dismissed') === '1') {
   banner.classList.add('hidden');
@@ -908,72 +1078,7 @@ bannerClose.addEventListener('click', () => {
 });
 
 /* ============================================================
-   NAV — sidebar + bottom nav
-   ============================================================ */
-function setStage(stageId) {
-  currentStage = stageId;
-  currentPage = 1;
-
-  document.querySelectorAll('.nav-link[data-stage]').forEach(b => {
-    b.classList.toggle('active', parseInt(b.dataset.stage) === stageId);
-  });
-
-  document.querySelectorAll('.bottom-nav button').forEach(b => {
-    const active = parseInt(b.dataset.stage) === stageId;
-    b.classList.toggle('active', active);
-    b.setAttribute('aria-selected', active ? 'true' : 'false');
-  });
-
-  render();
-}
-
-document.querySelectorAll('.nav-link[data-stage]').forEach(btn => {
-  btn.addEventListener('click', () => setStage(parseInt(btn.dataset.stage)));
-});
-
-document.querySelectorAll('.bottom-nav button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    setStage(parseInt(btn.dataset.stage));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
-
-/* ============================================================
-   SEARCH
-   ============================================================ */
-searchInput.addEventListener('input', (e) => {
-  searchQuery = e.target.value.toLowerCase();
-  currentPage = 1;
-  render();
-});
-
-clearSearch.addEventListener('click', () => {
-  searchInput.value = '';
-  searchQuery = '';
-  currentPage = 1;
-  render();
-});
-
-/* ============================================================
-   SAVED ONLY
-   ============================================================ */
-savedOnlyBtn.addEventListener('click', () => {
-  savedOnly = !savedOnly;
-  savedOnlyBtn.classList.toggle('active', savedOnly);
-  currentPage = 1;
-  render();
-});
-
-resetFilters.addEventListener('click', () => {
-  searchInput.value = '';
-  searchQuery = '';
-  savedOnly = false;
-  savedOnlyBtn.classList.remove('active');
-  setStage(0);
-});
-
-/* ============================================================
-   HELPERS
+   SAVED HELPERS (only for playbook entries, not guide)
    ============================================================ */
 function getSavedKey(stageId, number) {
   return `${stageId}-${number}`;
@@ -993,7 +1098,6 @@ function toggleSave(stageId, number) {
   localStorage.setItem('doorman_saved', JSON.stringify(savedItems));
   savedCount.textContent = savedItems.length;
   render();
-  // if panel open, refresh save button label
   if (overlay.classList.contains('open')) {
     updateDetailSaveButton();
   }
@@ -1006,9 +1110,70 @@ function updateProgress() {
 }
 
 /* ============================================================
-   RENDER GRID
+   RENDER — handles both playbook stages and PDF guide
    ============================================================ */
 function render() {
+  /* ---- CASE: PDF GUIDE (stage 4) ---- */
+  if (currentStage === 4) {
+    resultsEyebrow.textContent = "Reference library";
+    resultsTitle.textContent = PDF_GUIDE.title;
+
+    // flatten all entries with their category
+    let allEntries = [];
+    PDF_GUIDE.categories.forEach(cat => {
+      cat.entries.forEach(entry => {
+        allEntries.push({ ...entry, category: cat.name });
+      });
+    });
+
+    // filter by search
+    if (searchQuery) {
+      allEntries = allEntries.filter(e =>
+        e.title.toLowerCase().includes(searchQuery) ||
+        e.feel.toLowerCase().includes(searchQuery) ||
+        e.when.toLowerCase().includes(searchQuery) ||
+        e.category.toLowerCase().includes(searchQuery)
+      );
+    }
+
+    // pagination
+    const totalPages = Math.max(1, Math.ceil(allEntries.length / PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    const start = (currentPage - 1) * PER_PAGE;
+    const paginated = allEntries.slice(start, start + PER_PAGE);
+
+    pageCount.textContent = String(currentPage).padStart(2, '0') + ' / ' + String(totalPages).padStart(2, '0');
+    prevPage.disabled = currentPage <= 1;
+    nextPage.disabled = currentPage >= totalPages;
+
+    if (paginated.length === 0) {
+      grid.innerHTML = '<div class="empty">No guide entries match your search.</div>';
+    } else {
+      grid.innerHTML = paginated.map((e, i) => `
+        <div class="tech-card" data-guide-index="${start + i}">
+          <div class="card-top">
+            <span class="card-num">${String(start + i + 1).padStart(2, '0')}</span>
+            <span class="card-tag">${e.category}</span>
+          </div>
+          <h4>${e.title}</h4>
+          <p>${e.feel}</p>
+          <span class="card-arrow">↗</span>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.tech-card[data-guide-index]').forEach(card => {
+        card.addEventListener('click', () => {
+          const globalIdx = parseInt(card.dataset.guideIndex);
+          openGuideDetail(globalIdx);
+        });
+      });
+    }
+
+    // bookmark button hidden in guide mode; no save count update needed
+    return;
+  }
+
+  /* ---- CASE: PLAYBOOK STAGES (0–3) ---- */
   const stage = DATA.stages[currentStage];
   let emotions = stage.emotions;
 
@@ -1025,6 +1190,7 @@ function render() {
     emotions = emotions.filter(e => isSaved(stage.id, e.number));
   }
 
+  resultsEyebrow.textContent = "Explore the stages";
   resultsTitle.textContent = stage.title;
 
   const totalPages = Math.max(1, Math.ceil(emotions.length / PER_PAGE));
@@ -1075,11 +1241,85 @@ function render() {
 }
 
 /* ============================================================
-   DETAIL PANEL — full screen, with next/prev
+   GUIDE DETAIL — builds a detailList of all guide entries
+   ============================================================ */
+function openGuideDetail(globalIndex) {
+  // build flattened list
+  const all = [];
+  PDF_GUIDE.categories.forEach(cat => {
+    cat.entries.forEach(entry => {
+      all.push({ ...entry, category: cat.name });
+    });
+  });
+
+  detailList = all.map((entry, i) => ({
+    isGuide: true,
+    globalIndex: i,
+    title: entry.title,
+    category: entry.category,
+    feel: entry.feel,
+    when: entry.when
+  }));
+
+  detailIndex = globalIndex;
+  renderGuideDetail();
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  if (window.anime) {
+    const isMobile = window.innerWidth < 900;
+    anime({
+      targets: '.detail-panel',
+      translateY: isMobile ? ['100%', '0%'] : ['0%', '0%'],
+      translateX: isMobile ? '0%' : ['100%', '0%'],
+      duration: 400,
+      easing: 'easeOutCubic'
+    });
+  }
+}
+
+function renderGuideDetail() {
+  const item = detailList[detailIndex];
+  if (!item) return;
+
+  detailContent.innerHTML = `
+    <div class="detail-eyebrow">${item.category}</div>
+    <h2 id="detailTitle">${item.title}</h2>
+    <div class="detail-field">
+      <label>What it feels like</label>
+      <p>${item.feel}</p>
+    </div>
+    <div class="detail-field">
+      <label>When it may arise</label>
+      <p>${item.when}</p>
+    </div>
+    <div class="detail-bottom">
+      <span class="card-tag">Human Emotions Guide</span>
+    </div>
+  `;
+
+  detailCounter.textContent = `${detailIndex + 1} / ${detailList.length}`;
+  prevDetailBtn.disabled = detailIndex <= 0;
+  nextDetailBtn.disabled = detailIndex >= detailList.length - 1;
+
+  detailScroll.scrollTop = 0;
+
+  if (window.anime) {
+    anime({
+      targets: '#detailContent',
+      opacity: [0.4, 1],
+      translateX: [6, 0],
+      duration: 220,
+      easing: 'easeOutQuad'
+    });
+  }
+}
+
+/* ============================================================
+   PLAYBOOK DETAIL — original detail panel
    ============================================================ */
 function openDetail(stageId, number, list, idx) {
-  // list is the filtered emotion array the card came from
-  detailList = list.map(e => ({ stageId, number: e.number, emotion: e }));
+  detailList = list.map(e => ({ stageId, number: e.number, emotion: e, isGuide: false }));
   detailIndex = idx >= 0 ? idx : 0;
 
   renderDetail();
@@ -1102,6 +1342,13 @@ function openDetail(stageId, number, list, idx) {
 function renderDetail() {
   const item = detailList[detailIndex];
   if (!item) return;
+
+  // Guard: if guide entry, redirect to guide renderer
+  if (item.isGuide) {
+    renderGuideDetail();
+    return;
+  }
+
   const stage = DATA.stages[item.stageId];
   const emotion = item.emotion;
 
@@ -1134,7 +1381,6 @@ function renderDetail() {
   prevDetailBtn.disabled = detailIndex <= 0;
   nextDetailBtn.disabled = detailIndex >= detailList.length - 1;
 
-  // scroll detail body back to top on change
   detailScroll.scrollTop = 0;
 
   document.getElementById('detailSaveBtn').addEventListener('click', () => {
@@ -1154,7 +1400,7 @@ function renderDetail() {
 
 function updateDetailSaveButton() {
   const item = detailList[detailIndex];
-  if (!item) return;
+  if (!item || item.isGuide) return;
   const btn = document.getElementById('detailSaveBtn');
   if (btn) {
     btn.textContent = isSaved(item.stageId, item.number) ? '★ Saved' : '☆ Save';
@@ -1185,14 +1431,81 @@ function goDetail(delta) {
   const next = detailIndex + delta;
   if (next < 0 || next >= detailList.length) return;
   detailIndex = next;
-  renderDetail();
+
+  const item = detailList[detailIndex];
+  if (item && item.isGuide) {
+    renderGuideDetail();
+  } else {
+    renderDetail();
+  }
 }
 
-prevDetailBtn.addEventListener('click', () => goDetail(-1));
-nextDetailBtn.addEventListener('click', () => goDetail(1));
-closeDetail.addEventListener('click', closeDetailPanel);
-overlay.addEventListener('click', (e) => {
-  if (e.target === overlay) closeDetailPanel();
+/* ============================================================
+   NAVIGATION — sidebar + bottom nav
+   ============================================================ */
+function setStage(stageId) {
+  currentStage = stageId;
+  currentPage = 1;
+
+  // sidebar nav
+  document.querySelectorAll('.nav-link[data-stage]').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.stage) === stageId);
+  });
+
+  // bottom nav
+  document.querySelectorAll('.bottom-nav button').forEach(b => {
+    const active = parseInt(b.dataset.stage) === stageId;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  // Show/hide saved only button relevance (optional)
+  render();
+}
+
+document.querySelectorAll('.nav-link[data-stage]').forEach(btn => {
+  btn.addEventListener('click', () => setStage(parseInt(btn.dataset.stage)));
+});
+
+document.querySelectorAll('.bottom-nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setStage(parseInt(btn.dataset.stage));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+searchInput.addEventListener('input', (e) => {
+  searchQuery = e.target.value.toLowerCase();
+  currentPage = 1;
+  render();
+});
+
+clearSearch.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  currentPage = 1;
+  render();
+});
+
+/* ============================================================
+   SAVED ONLY (only affects playbook stages)
+   ============================================================ */
+savedOnlyBtn.addEventListener('click', () => {
+  savedOnly = !savedOnly;
+  savedOnlyBtn.classList.toggle('active', savedOnly);
+  currentPage = 1;
+  render();
+});
+
+resetFilters.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  savedOnly = false;
+  savedOnlyBtn.classList.remove('active');
+  setStage(0);
 });
 
 /* ============================================================
@@ -1224,18 +1537,30 @@ if (localStorage.getItem('doorman_theme') === 'dark') {
 }
 
 /* ============================================================
-   INIT
+   DETAIL NAV — prev/next / close / overlay
    ============================================================ */
-savedCount.textContent = savedItems.length;
-render();
+prevDetailBtn.addEventListener('click', () => goDetail(-1));
+nextDetailBtn.addEventListener('click', () => goDetail(1));
+closeDetail.addEventListener('click', closeDetailPanel);
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) closeDetailPanel();
+});
 
-/* Keyboard: escape closes panel, arrows navigate */
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
 document.addEventListener('keydown', (e) => {
   if (!overlay.classList.contains('open')) return;
   if (e.key === 'Escape') closeDetailPanel();
   if (e.key === 'ArrowRight') goDetail(1);
   if (e.key === 'ArrowLeft') goDetail(-1);
 });
+
+/* ============================================================
+   INIT
+   ============================================================ */
+savedCount.textContent = savedItems.length;
+render();
 </script>
 </body>
 </html>
