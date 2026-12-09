@@ -132,7 +132,7 @@
       <label class="field-label" for="inputText">
         <span>Plaintext or PHANTOM ciphertext</span><span id="inputCount">0 chars</span>
       </label>
-      <textarea id="inputText" spellcheck="false" placeholder="Type a message to encrypt, or paste PHANTOM symbols to decrypt..."></textarea>
+      <textarea id="inputText" spellcheck="false" placeholder="Type a message to encrypt, or paste PHANTOM ciphertext to decrypt..."></textarea>
 
       <div class="action-row">
         <button class="action-btn" id="encryptBtn" type="button">Encrypt message ↗</button>
@@ -172,8 +172,15 @@
     const SALT_LENGTH = 16;
     const NONCE_LENGTH = 12;
     const TAG_LENGTH = 16;
-    const SYMBOLS = ["◇","◆","○","●","△","▲","□","■","☆","★","♡","♥","♧","♣","☼","☾"];
-    const symbolMap = new Map(SYMBOLS.map((symbol, index) => [symbol, index]));
+    // Printable US-keyboard digits and punctuation. Each byte is represented
+    // by two characters; multiple valid pairs per byte make the output vary.
+    const OUTPUT_ALPHABET = "0123456789!@#$%^&*()-_=+[]{};:'\",.<>/?\\`~|";
+    const OUTPUT_BASE = OUTPUT_ALPHABET.length;
+    const OUTPUT_PAIR_COUNT = OUTPUT_BASE * OUTPUT_BASE;
+    const outputMap = new Map([...OUTPUT_ALPHABET].map((character, index) => [character, index]));
+    // Keep support for ciphertext made by the earlier 16-glyph version.
+    const LEGACY_SYMBOLS = ["◇","◆","○","●","△","▲","□","■","☆","★","♡","♥","♧","♣","☼","☾"];
+    const legacyMap = new Map(LEGACY_SYMBOLS.map((symbol, index) => [symbol, index]));
 
     const $ = (id) => document.getElementById(id);
     const input = $("inputText");
@@ -199,8 +206,15 @@
 
     function toSymbols(bytes) {
       let result = "";
+      const random = new Uint32Array(1);
       for (const byte of bytes) {
-        result += SYMBOLS[byte >>> 4] + SYMBOLS[byte & 15];
+        // Several pairs decode to each byte. Randomly choosing one spreads
+        // digits and punctuation across both positions in the ciphertext.
+        const choices = Math.floor((OUTPUT_PAIR_COUNT - 1 - byte) / 256) + 1;
+        crypto.getRandomValues(random);
+        const pairValue = byte + (random[0] % choices) * 256;
+        result += OUTPUT_ALPHABET[Math.floor(pairValue / OUTPUT_BASE)];
+        result += OUTPUT_ALPHABET[pairValue % OUTPUT_BASE];
       }
       return result;
     }
@@ -208,15 +222,30 @@
     function fromSymbols(text) {
       const clean = text.replace(/\s+/gu, "");
       if (!clean) throw new Error("Paste a PHANTOM ciphertext first.");
-      if (clean.length % 2) throw new Error("Ciphertext has an odd number of symbols.");
+      if (clean.length % 2) throw new Error("Ciphertext has an odd number of characters.");
+
+      // Legacy 16-symbol ciphertexts remain readable in this version.
+      if ([...clean].every(character => legacyMap.has(character))) {
+        const legacyBytes = new Uint8Array(clean.length / 2);
+        for (let i = 0; i < clean.length; i += 2) {
+          legacyBytes[i / 2] = (legacyMap.get(clean[i]) << 4) | legacyMap.get(clean[i + 1]);
+        }
+        return legacyBytes;
+      }
+
       const bytes = new Uint8Array(clean.length / 2);
       for (let i = 0; i < clean.length; i += 2) {
-        const hi = symbolMap.get(clean[i]);
-        const lo = symbolMap.get(clean[i + 1]);
-        if (hi === undefined || lo === undefined) {
-          throw new Error(`Unknown PHANTOM symbol near character ${i + 1}.`);
+        const first = outputMap.get(clean[i]);
+        const second = outputMap.get(clean[i + 1]);
+        if (first === undefined || second === undefined) {
+          throw new Error(`Unsupported character near position ${i + 1}. Use digits and keyboard punctuation only.`);
         }
-        bytes[i / 2] = (hi << 4) | lo;
+        const pairValue = first * OUTPUT_BASE + second;
+        const byte = pairValue % 256;
+        if (pairValue >= OUTPUT_PAIR_COUNT || byte > 255) {
+          throw new Error(`Invalid ciphertext pair near position ${i + 1}.`);
+        }
+        bytes[i / 2] = byte;
       }
       return bytes;
     }
@@ -309,7 +338,7 @@
           : await decryptMessage(text, passphrase);
         output.value = result;
         updateCounts();
-        setStatus(action === "encrypt" ? "Encryption complete. Fresh salt and nonce generated." : "Decryption and authentication successful.", "ok");
+        setStatus(action === "encrypt" ? "Encryption complete. Randomized digits and keyboard symbols generated." : "Decryption and authentication successful.", "ok");
       } catch (error) {
         setStatus(error instanceof Error ? error.message : "Operation failed.", "error");
       } finally {
@@ -404,7 +433,7 @@
       }
     });
 
-    setStatus("Cryptography module loaded. Ready for local encryption.", "ok");
+    setStatus("Ready. Ciphertext uses digits and keyboard punctuation; older PHANTOM glyph strings are also supported.", "ok");
   </script>
 </body>
 </html>
