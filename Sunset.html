@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset — The Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eadb;--ink:#241d18;--rust:#a65035;--gold:#c59a5b;--muted:#86786a;--line:rgba(54,40,29,.2);--soft:rgba(166,80,53,.07);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--sans);transition:background .3s,color .3s}body.dark{--paper:#211b17;--ink:#f3eadb;--rust:#d17b5c;--gold:#c59a5b;--muted:#ad9c88;--line:rgba(237,222,202,.2);--soft:rgba(209,123,92,.08)}
+.navbar{min-height:70px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.brand-mark{width:34px;height:34px;background:var(--ink);color:var(--paper);display:grid;place-items:center;border-radius:50%;font:20px var(--serif)}.brand-name{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase}.top-meta{display:flex;align-items:center;gap:12px}.back-link{border:1px solid var(--line);border-radius:30px;padding:10px 15px;text-decoration:none;color:var(--muted);font:10px var(--mono);letter-spacing:.06em;transition:.2s}.back-link:hover{border-color:var(--rust);color:var(--rust)}.theme-toggle{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.page-header{text-align:center;padding:48px 20px 25px}.eyebrow{color:var(--rust);font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase}.page-header h1{font:500 clamp(36px,6vw,62px)/1.1 var(--serif);margin:13px 0 10px;letter-spacing:-.04em}.page-header p{color:var(--muted);font-size:13px;margin:0}
+.container{width:min(820px,91%);margin:0 auto 75px}.location-panel{border:1px solid var(--line);padding:20px 22px;margin:12px 0 28px;background:var(--soft)}.location-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.location-label{font:10px var(--mono);letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.location-status{font:10px var(--mono);color:var(--rust)}.location-actions{display:flex;gap:10px;flex-wrap:wrap}.location-btn,.use-location{border:1px solid var(--rust);background:transparent;color:var(--rust);padding:11px 15px;font:10px var(--mono);letter-spacing:.07em;cursor:pointer;transition:.2s}.use-location{background:var(--rust);color:#fff}.location-btn:hover{background:var(--rust);color:#fff}.city-wrap{position:relative;flex:1;min-width:190px}.city-input{width:100%;height:40px;padding:0 13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:12px var(--sans);outline:none}.city-input:focus{border-color:var(--rust)}.suggestions{position:absolute;z-index:5;top:43px;left:0;right:0;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 25px rgba(0,0,0,.08);max-height:220px;overflow:auto;display:none}.suggestions.show{display:block}.suggestion{display:block;width:100%;text-align:left;padding:11px 13px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:12px var(--sans);cursor:pointer}.suggestion:hover{background:var(--soft);color:var(--rust)}
+.hero{border:1px solid var(--line);padding:clamp(25px,5vw,48px);text-align:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid var(--gold);border-radius:48% 52% 43% 57%/55% 43% 57% 45%;opacity:.25;width:230px;height:150px;left:-120px;top:-90px;transform:rotate(-20deg)}.hero:after{left:auto;top:auto;right:-130px;bottom:-100px;width:260px;height:180px;transform:rotate(25deg)}.hero-label{font:10px var(--mono);letter-spacing:.2em;color:var(--rust);text-transform:uppercase}.wake-time{font:500 clamp(64px,13vw,112px)/1.05 var(--serif);letter-spacing:-.06em;margin:16px 0 8px;color:var(--ink)}.wake-caption{font:11px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.wake-date{font:12px var(--sans);color:var(--muted);margin-top:12px}.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 28px}.time-card{border:1px solid var(--line);padding:20px;background:var(--soft)}.time-card .label{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.time-card strong{display:block;font:500 clamp(25px,4vw,35px) var(--serif);margin:10px 0 4px}.time-card small{font:11px var(--sans);color:var(--muted)}
+.timeline-section{margin-top:26px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}.section-head h2{font:500 25px var(--serif);margin:0}.section-head span{font:10px var(--mono);color:var(--muted);letter-spacing:.08em}.timeline{position:relative;padding:12px 0 3px}.track{height:4px;background:var(--line);position:relative}.fill{height:100%;width:0;background:var(--rust);transition:width .4s}.timeline-marker{position:absolute;top:50%;left:0;width:12px;height:12px;border-radius:50%;background:var(--rust);border:2px solid var(--paper);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--rust);transition:left .4s}.timeline-labels{display:flex;justify-content:space-between;margin-top:12px;font:10px var(--mono);color:var(--muted)}.timeline-note{font-size:12px;color:var(--muted);line-height:1.7;margin:13px 0 0}.timeline-note strong{color:var(--rust);font-weight:500}.notice{border-left:2px solid var(--rust);padding:13px 16px;background:var(--soft);color:var(--muted);font-size:11px;line-height:1.8;margin:24px 0}.error{color:var(--rust);font:11px var(--mono);margin-top:12px;line-height:1.6}.hidden{display:none!important}footer{text-align:center;padding:24px;border-top:1px solid var(--line);color:var(--muted);font:10px var(--mono);letter-spacing:.12em}
+@media(max-width:600px){.navbar{padding:12px 4%}.brand-name{font-size:10px}.page-header{padding-top:38px}.container{width:92%}.location-panel{padding:16px}.location-actions{display:grid;grid-template-columns:1fr}.city-wrap{min-width:0}.use-location,.location-btn{width:100%}.schedule-grid{gap:9px}.time-card{padding:15px 12px}.section-head h2{font-size:22px}.back-link{padding:9px 11px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <a class="brand" href="./index.html" aria-label="Back to The Playbook"><span class="brand-mark">P.</span><span class="brand-name">THE PLAYBOOK</span></a>
+  <div class="top-meta"><a class="back-link" href="./index.html">← BACK</a><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button></div>
+</header>
+<header class="page-header"><div class="eyebrow">Daily rhythm · Solar schedule</div><h1>Sunset Routine</h1><p>A wake-up and sleep schedule calculated from tomorrow’s sunset.</p></header>
+<main class="container">
+  <section class="location-panel">
+    <div class="location-top"><span class="location-label">Your location</span><span class="location-status" id="locationStatus">LOCATION NOT SET</span></div>
+    <div class="location-actions">
+      <button class="use-location" id="useLocation">◎ USE MY LOCATION</button>
+      <div class="city-wrap"><input class="city-input" id="cityInput" type="text" placeholder="Or type a city name…" autocomplete="off" aria-label="Search city"><div class="suggestions" id="suggestions"></div></div>
+      <button class="location-btn" id="searchCity">SEARCH CITY</button>
+    </div>
+    <div class="error hidden" id="locationError" role="status"></div>
+  </section>
+  <section class="hero" aria-live="polite">
+    <div class="hero-label">Tomorrow’s wake-up time</div>
+    <div class="wake-time" id="wakeTime">—:—</div>
+    <div class="wake-caption">Wake up · 1h 36m before sunset</div>
+    <div class="wake-date" id="wakeDate">Choose a location to calculate your schedule.</div>
+  </section>
+  <section class="schedule-grid">
+    <article class="time-card"><div class="label">Sleep time</div><strong id="sleepTime">—:—</strong><small>8 hours before wake-up</small></article>
+    <article class="time-card"><div class="label">Sunset</div><strong id="sunsetTime">—:—</strong><small id="sunsetDate">Tomorrow · local time</small></article>
+  </section>
+  <section class="timeline-section">
+    <div class="section-head"><h2>Your sleep window</h2><span id="timelineState">AWAITING LOCATION</span></div>
+    <div class="timeline"><div class="track"><div class="fill" id="timelineFill"></div><div class="timeline-marker" id="timelineMarker"></div></div><div class="timeline-labels"><span id="wakeLabel">WAKE UP</span><span id="sleepLabel">SLEEP</span></div></div>
+    <p class="timeline-note" id="timelineNote">Once your location is set, this line will show the time remaining until your calculated sleep time.</p>
+  </section>
+  <div class="notice">Times are calculated in the selected location’s local time zone using the next day’s sunset forecast. The timeline updates as time passes. Location access is optional — you can search for a city instead.</div>
+</main>
+<footer>THE PLAYBOOK · RUDRA SURATI</footer>
+<script>
+const $=id=>document.getElementById(id);let selectedLocation=null,schedule=null,searchTimer=null;
+const pad=n=>String(n).padStart(2,'0');
+function formatTime(date){return date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+function setError(message){$('locationError').textContent=message;$('locationError').classList.toggle('hidden',!message);}
+function setStatus(text){$('locationStatus').textContent=text;}
+function tomorrowDate(){const d=new Date();d.setDate(d.getDate()+1);return d;}
+function localDateString(date){return `${date.getUTCFullYear()}-${pad(date.getUTCMonth()+1)}-${pad(date.getUTCDate())}`;}
+function cityTomorrowKey(offsetSeconds){const localNow=new Date(Date.now()+offsetSeconds*1000);localNow.setUTCHours(0,0,0,0);localNow.setUTCDate(localNow.getUTCDate()+1);return localDateString(localNow);}
+function parseLocalApiTime(value,offsetSeconds){const m=value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);if(!m)throw new Error('The sunset time returned was invalid.');return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-offsetSeconds*1000);}
+async function loadSchedule(place){selectedLocation=place;setStatus(place.name.toUpperCase());setError('');$('wakeDate').textContent=`${place.name} · calculating…`;$('timelineState').textContent='CALCULATING';
+ try{
+  
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(place.latitude)}&longitude=${encodeURIComponent(place.longitude)}&daily=sunset&timezone=auto&forecast_days=2`;
+  const response=await fetch(url);if(!response.ok)throw new Error('Sunset data is temporarily unavailable. Please try again.');const data=await response.json();
+  const offsetSeconds=data.utc_offset_seconds||0;const dateKey=cityTomorrowKey(offsetSeconds);const idx=data.daily.time.indexOf(dateKey);if(idx<0||!data.daily.sunset[idx])throw new Error('Could not find tomorrow’s sunset for this location. Try another city.');
+  const sunset=parseLocalApiTime(data.daily.sunset[idx],offsetSeconds);
+  const wake=new Date(sunset.getTime()-96*60000);const sleep=new Date(wake.getTime()-8*60*60000);
+  schedule={sunset,wake,sleep,place,dateKey};renderSchedule();
+ }catch(err){setError(err.message||'Could not load the schedule. Please try again.');setStatus('UNAVAILABLE');$('timelineState').textContent='UNAVAILABLE';}
+}
+function renderSchedule(){if(!schedule)return;const {sunset,wake,sleep,place}=schedule;$('wakeTime').textContent=formatTime(wake);$('sleepTime').textContent=formatTime(sleep);$('sunsetTime').textContent=formatTime(sunset);$('wakeDate').textContent=`${wake.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})} · ${place.name}`;$('sunsetDate').textContent=sunset.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'});$('wakeLabel').textContent=`WAKE · ${formatTime(wake).toUpperCase()}`;$('sleepLabel').textContent=`SLEEP · ${formatTime(sleep).toUpperCase()}`;updateTimeline();}
+function updateTimeline(){if(!schedule)return;const now=new Date(),{wake,sleep}=schedule;let progress=0,state='UPCOMING',note='Your schedule is ready.';
+ if(now<wake){state='BEFORE WAKE-UP';const mins=Math.max(0,Math.ceil((wake-now)/60000));note=`Wake-up is in <strong>${formatDuration(mins)}</strong>. Your planned sleep window begins after wake-up.`;progress=0;}
+ else if(now<sleep){state='TIME UNTIL SLEEP';const total=sleep-wake,elapsed=now-wake;progress=Math.max(0,Math.min(100,elapsed/total*100));const mins=Math.max(0,Math.ceil((sleep-now)/60000));note=`<strong>${formatDuration(mins)}</strong> remaining until your planned sleep time.`;}
+ else{state='SLEEP TIME REACHED';progress=100;note='Your calculated sleep time has arrived.';}
+ $('timelineFill').style.width=progress+'%';$('timelineMarker').style.left=progress+'%';$('timelineState').textContent=state;$('timelineNote').innerHTML=note;
+}
+function formatDuration(mins){const h=Math.floor(mins/60),m=mins%60;return h?`${h}h ${m}m`:`${m}m`;}
+async function useLocation(){setError('');if(!navigator.geolocation){setError('Location is not supported by this browser. Search for a city instead.');return;}setStatus('REQUESTING PERMISSION…');$('useLocation').textContent='WAITING FOR PERMISSION…';navigator.geolocation.getCurrentPosition(async pos=>{$('useLocation').textContent='◎ USE MY LOCATION';await loadSchedule({name:'Your location',latitude:pos.coords.latitude,longitude:pos.coords.longitude});},err=>{$('useLocation').textContent='◎ USE MY LOCATION';setStatus('LOCATION NOT SET');setError(err.code===1?'Location permission was not granted. You can search for a city instead.':'Could not determine your location. Please search for a city.');},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});}
+async function searchCities(query){if(query.trim().length<2){$('suggestions').classList.remove('show');return;}try{const url=`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=6&language=en&format=json`;const r=await fetch(url);const data=await r.json();const results=data.results||[];const box=$('suggestions');box.innerHTML='';results.forEach(place=>{const b=document.createElement('button');b.className='suggestion';b.type='button';b.textContent=[place.name,place.admin1,place.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ');b.addEventListener('click',()=>{ $('cityInput').value=b.textContent;box.classList.remove('show');loadSchedule({name:b.textContent,latitude:place.latitude,longitude:place.longitude});});box.appendChild(b);});box.classList.toggle('show',results.length>0);if(!results.length)box.classList.remove('show');}catch(e){$('suggestions').classList.remove('show');}}
+$('useLocation').addEventListener('click',useLocation);$('cityInput').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchCities($('cityInput').value),250);});$('cityInput').addEventListener('keydown',e=>{if(e.key==='Enter'){$('searchCity').click();$('suggestions').classList.remove('show');}});$('searchCity').addEventListener('click',async()=>{const q=$('cityInput').value.trim();if(q.length<2){setError('Enter a city name to search.');return;}setError('');try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);const d=await r.json();if(!d.results?.length)throw new Error('No matching city found. Try a nearby larger city.');const p=d.results[0];$('suggestions').classList.remove('show');await loadSchedule({name:[p.name,p.admin1,p.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', '),latitude:p.latitude,longitude:p.longitude});}catch(e){setError(e.message||'City search failed.');}});document.addEventListener('click',e=>{if(!e.target.closest('.city-wrap'))$('suggestions').classList.remove('show');});
+const themeToggle=$('themeToggle');if(localStorage.getItem('playbookTheme')==='dark'){document.body.classList.add('dark');themeToggle.textContent='☀';}themeToggle.addEventListener('click',()=>{document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');themeToggle.textContent=dark?'☀':'☾';localStorage.setItem('playbookTheme',dark?'dark':'light');});setInterval(updateTimeline,30000);
+</script>
+</body>
+</html>
